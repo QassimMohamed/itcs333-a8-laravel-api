@@ -8,11 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // TODO: create the items table with columns:
-        //   id, name (string), price (decimal/float), stock (integer), timestamps
+        // items table: id, name (string), price (decimal), stock (integer), timestamps
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            // TODO: add name, price, stock
+            $table->string('name');
+            $table->decimal('price', 10, 2);
+            $table->unsignedInteger('stock')->default(0);
             $table->timestamps();
         });
     }
